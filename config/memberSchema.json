@@ -1,0 +1,98 @@
+{
+  "fields": [
+    {
+      "name": "firstName",
+      "type": "string",
+      "required": true,
+      "searchable": true,
+      "weight": 0.2,
+      "description": "Patient's first name"
+    },
+    {
+      "name": "lastName",
+      "type": "string",
+      "required": true,
+      "searchable": true,
+      "weight": 0.25,
+      "description": "Patient's last name"
+    },
+    {
+      "name": "dateOfBirth",
+      "type": "date",
+      "required": true,
+      "searchable": true,
+      "weight": 0.3,
+      "description": "Patient's date of birth (YYYY-MM-DD)"
+    },
+    {
+      "name": "ssn",
+      "type": "string",
+      "required": false,
+      "searchable": true,
+      "weight": 0.15,
+      "exactMatch": true,
+      "description": "Social Security Number (optional)"
+    },
+    {
+      "name": "gender",
+      "type": "string",
+      "required": false,
+      "searchable": true,
+      "weight": 0.05,
+      "enum": ["male", "female", "other", "unknown"],
+      "description": "Patient's gender"
+    },
+    {
+      "name": "phoneNumber",
+      "type": "string",
+      "required": false,
+      "searchable": true,
+      "weight": 0.05,
+      "description": "Patient's phone number"
+    },
+    {
+      "name": "email",
+      "type": "string",
+      "required": false,
+      "searchable": false,
+      "description": "Patient's email address"
+    },
+    {
+      "name": "address",
+      "type": "object",
+      "required": false,
+      "searchable": false,
+      "description": "Patient's address",
+      "properties": {
+        "street": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "zipCode": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "medicalRecordNumber",
+      "type": "string",
+      "required": false,
+      "searchable": false,
+      "description": "Internal medical record number"
+    }
+  ],
+  "searchCriteria": {
+    "minimumFields": [
+      "lastName",
+      "dateOfBirth"
+    ],
+    "description": "Minimum required fields for searching"
+  },
+  "matchingThreshold": 0.75,
+  "topMatchesCount": 5
+}

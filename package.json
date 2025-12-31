@@ -1,0 +1,52 @@
+{
+  "name": "patient-empi",
+  "version": "1.0.0",
+  "description": "Enterprise Master Patient Index (EMPI) system with smart matching algorithms",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "test:integration": "jest --testPathPattern=integration",
+    "lint": "eslint src/**/*.js"
+  },
+  "keywords": [
+    "empi",
+    "patient",
+    "healthcare",
+    "fuzzy-matching",
+    "master-patient-index"
+  ],
+  "author": "nputhiyadath",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-validator": "^7.2.1",
+    "uuid": "^11.0.5",
+    "fast-levenshtein": "^3.0.0",
+    "dotenv": "^16.4.7",
+    "cors": "^2.8.5",
+    "helmet": "^8.0.0",
+    "morgan": "^1.10.0",
+    "mongoose": "^8.9.3",
+    "axios": "^1.7.9"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0",
+    "nodemon": "^3.1.9",
+    "eslint": "^9.17.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "coverage",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/server.js"
+    ],
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ]
+  }
+}

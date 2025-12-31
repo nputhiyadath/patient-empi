@@ -1,0 +1,14 @@
+# .dockerignore
+node_modules
+npm-debug.log
+coverage
+.git
+.gitignore
+.env
+.env.example
+README.md
+.vscode
+.DS_Store
+tests
+*.test.js
+.github
